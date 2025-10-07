@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Pairing WhatsApp</title>
+  <style>
+    body {
+      background: #0d0d0d;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 255, 0, 0.3);
+      text-align: center;
+      width: 360px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      border: 4px solid limegreen;
+      box-shadow: 0 0 20px limegreen, 0 0 40px limegreen;
+      background: url('https://files.catbox.moe/3bulbg.png') center/cover no-repeat;
+    }
+
+    .avatar-blue {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 20px auto 0;
+      border: 4px solid rgba(0, 153, 255, 0.7);
+      box-shadow: 0 0 20px rgba(0,153,255,0.8), 0 0 40px rgba(0,153,255,0.5);
+      background: url('https://files.catbox.moe/3bulbg.png') center/cover no-repeat;
+      display: none;
+    }
+
+    h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.4);
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    option {
+      background: #111;
+      color: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .btn-action {
+      background: limegreen;
+      border: none;
+      color: white;
+      box-shadow: 0 0 15px limegreen;
+    }
+
+    .btn-action:hover {
+      background: green;
+    }
+
+    .btn-pairing {
+      background: red;
+      border: none;
+      color: white;
+      box-shadow: 0 0 15px red;
+    }
+
+    .btn-pairing:hover {
+      background: darkred;
+    }
+
+    .result {
+      margin-top: 15px;
+      color: cyan;
+      font-weight: bold;
+      min-height: 25px;
+    }
+
+    .loading {
+      color: yellow;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+
+    .success {
+      color: lime;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="avatar"></div>
+    <h2>BLAST WHATSAPP</h2>
+    
+    <input type="text" id="nomor" placeholder="MASUKAN NOMOR">
+    
+    <select id="menu">
+      <option value="">-- Pilih Menu --</option>
+      <option value="BLAST WHATSAPP API">BLAST WHATSPP API</option>
+      <option value="BLAST WHATSAPP BUSINESS">BLAST WHATSAPP BUSINESS</option>
+      <option value="BLAST WHATSAPP MASENGERR">BLAST WHATSAPP MASENGERR</option>
+    </select>
+
+    <button class="btn btn-action" onclick="jalankanPerintah()">SEND AMTIBANNED</button>
+    <button class="btn btn-pairing" onclick="dapatkanKode()">CODE PAIRING WHATSAPP</button>
+
+    <div class="result" id="hasil"></div>
+    <div class="avatar-blue" id="avatarBlue"></div>
+  </div>
+
+  <script>
+    function jalankanPerintah() {
+      const nomor = document.getElementById("nomor").value;
+      const menu = document.getElementById("menu").value;
+
+      if (!nomor) {
+        document.getElementById("hasil").innerText = "⚠ Masukkan nomor dulu!";
+        return;
+      }
+      if (!menu) {
+        document.getElementById("hasil").innerText = "⚠ Pilih menu dulu!";
+        return;
+      }
+
+      document.getElementById("hasil").className = "result loading";
+      document.getElementById("hasil").innerText = "PROCESS;
+
+      setTimeout(() => {
+        document.getElementById("hasil").className = "result success";
+        document.getElementById("hasil").innerText = 
+          "✅ Nomor: " + nomor + " | Menjalankan: " + menu + "berhadil!";
+        document.getElementById("avatarBlue").style.display = "block";
+      }, 2000);
+    }
+
+    function dapatkanKode() {
+      const nomor = document.getElementById("nomor").value;
+      if (!nomor) {
+        document.getElementById("hasil").innerText = "⚠ Masukkan nomor dulu!";
+        return;
+      }
+      const kode = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("hasil").className = "result success";
+      document.getElementById("hasil").innerText = 
+        "🔑 Kode Pairing untuk " + nomor + ": " + kode;
+    }
+  </script>
+</body>
+</html>
